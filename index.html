@@ -39,7 +39,7 @@ body.dark #adminPanel{background:#222}
 </div>
 
 <div class="content">
-<div id="adminPanel"><h3>🔐 Admin Panel</h3><br>
+<div id="adminPanel"><h3>🔐 Admin Panel - Password 4321</h3><br>
 <input id="editName" placeholder="Header Name solowa..."><button class="btn" onclick="changeName()">Save Header Name</button><br><br>
 <label>Text Font:</label><select id="fontSel" onchange="changeFont(this.value)"><option value="'Poppins',sans-serif">Poppins - Normal</option><option value="'Hind Siliguri',sans-serif">Hind Siliguri</option><option value="'Playfair Display',serif">Playfair - Stylish</option><option value="cursive">Cursive</option><option value="monospace">Monospace</option></select>
 <label>Theme:</label><select onchange="if(this.value=='dark'){document.body.classList.add('dark')}else{document.body.classList.remove('dark')}"><option value="light">☀️ Light</option><option value="dark">🌙 Night</option></select>
@@ -74,11 +74,18 @@ function toggleTheme(){document.body.classList.toggle("dark");document.getElemen
 function changeFont(f){document.body.style.fontFamily=f;localStorage.setItem("uploaderz_font",f);}
 let savedFont=localStorage.getItem("uploaderz_font");if(savedFont){document.body.style.fontFamily=savedFont;document.getElementById("fontSel").value=savedFont;}
 
-// ===== SOKOLUE DEKHIBO - PHOTO YATE DIYA =====
-// Notun photo add koribo hole, tolot 1 line add kora:
-// "Naam|https://i.ibb.co/tumar-link",
-let photos=["Nature|https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600","Love|https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600","Rose|https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600","Cat|https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600","Couple|https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600","Mountain|https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600"];
+let photos=[];
 let walls=["Wall 1|https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=600","Wall 2|https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=600","Wall 3|https://images.unsplash.com/photo-1550684376-efcbd6e3f031?w=600","Wall 4|https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600"];
+async function loadPhotos(){
+  try{
+    let r=await fetch("photos.json?v="+Date.now());
+    let d=await r.json();
+    photos=d.map(x=>x.name+"|"+x.url);
+  }catch(e){
+    photos=["Nature|https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600","Love|https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600","Rose|https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600"];
+  }
+  render();
+}
 function render(){
   let dbl=[...photos,...photos];
   document.getElementById("scrollBar").innerHTML=dbl.map(p=>{let a=p.split("|");return '<img src="'+a[1]+'" onclick="setMain(\''+a[1]+'\',\''+a[0]+'\')">'}).join("");
@@ -95,17 +102,15 @@ async function uploadImgBB(e){
   try{let r=await fetch("https://api.imgbb.com/1/upload?key="+IMGBB_KEY,{method:"POST",body:fd});let d=await r.json();
   if(d.success){
     let link=d.data.url;
-    // Nijor fonot loge loge dekhabo
     photos.unshift("My Upload|"+link); render(); setMain(link,"My Upload");
-    // SOKOLUR FONOT DEKHIBOLOI - ei line tu Copy kori Code t paste kora
-    let codeLine='"My Upload|'+link+'",';
+    let jsonLine='{"name":"My Upload","url":"'+link+'"},';
     document.getElementById("copyBox").style.display="block";
-    document.getElementById("copyBox").innerHTML='✅ Upload hoi gol!<br>👇 Ei line tu Copy kori GitHub Code r <b>photos</b> t paste kora, tetia sokolue dekhibo:<br><br><b>'+codeLine+'</b><br><br><button class="btn" onclick="copyLink(\''+link+'\')">📋 Link Copy Kora</button>';
+    document.getElementById("copyBox").innerHTML='✅ Upload hoi gol!<br>👇 Ei line tu Copy kori <b>photos.json</b> t paste kora, tetia sokol mobile t dekhibo:<br><br><b>'+jsonLine+'</b><br><br><button class="btn" onclick="copyLink(\''+link+'\')">📋 Link Copy Kora</button>';
     document.getElementById("upStatus").innerText="Hoi gol 😍";
   }else{document.getElementById("upStatus").innerText="Fail hol deha";}
   }catch(err){document.getElementById("upStatus").innerText="Net nai deha";}
 }
-function copyLink(l){navigator.clipboard.writeText(l);alert("Copy hoi gol deha 😍 Etya GitHub t paste kora");}
+function copyLink(l){navigator.clipboard.writeText(l);alert("Copy hoi gol deha 😍 Etya photos.json t paste kora");}
 function openViewer(src){document.getElementById("viewImg").src=src;document.getElementById("viewDl").href=src;document.getElementById("viewer").style.display="flex";}
 function closeViewer(){document.getElementById("viewer").style.display="none";}
 async function downloadPhoto(url){try{let r=await fetch(url);let b=await r.blob();let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="uploaderz.jpg";a.click();}catch(e){window.open(url,"_blank");}}
@@ -114,5 +119,6 @@ function addYoutube(){let v=document.getElementById("ytInput").value;let id="";i
 function editText(){let t=prompt("About Text ki likhibo?",document.getElementById("aboutText").innerText);if(t)document.getElementById("aboutText").innerText=t;}
 function changeName(){let n=document.getElementById("editName").value;if(n){document.getElementById("siteName").firstChild.textContent=n;localStorage.setItem("uploaderz_name",n);}}
 let savedName=localStorage.getItem("uploaderz_name");if(savedName)document.getElementById("siteName").firstChild.textContent=savedName;
-render();
+loadPhotos();
 </script></body></html>
+
