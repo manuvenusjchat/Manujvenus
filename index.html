@@ -17,7 +17,7 @@ footer{background:#111;color:#fff;text-align:center;padding:14px;font-size:12px;
 #viewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center;flex-direction:column}#viewer img{max-width:95%;max-height:75vh;border-radius:10px}#viewerBtns{display:flex;gap:10px;margin-top:12px}#viewerBtns button,#viewerBtns a{background:#ff4d7e;color:#fff;border:none;padding:10px 16px;border-radius:25px;cursor:pointer;text-decoration:none}
 #adminPanel{display:none;background:#fff0f5;border:2px solid #ff4d7e;border-radius:12px;padding:12px;margin:10px}
 body.dark #adminPanel{background:#222}
-.adminOnly{display:none}
+.adminOnly{display:none}.copyBox{background:#e8ffe8;border:1px solid #4caf50;border-radius:10px;padding:10px;margin-top:10px;word-break:break-all;font-size:12px;display:none}
 @media(max-width:700px){.main{flex-direction:column}.cat{width:100%;display:flex;gap:6px;overflow-x:auto;position:static}.cat h3{display:none}.cat button{width:auto;white-space:nowrap}}
 </style></head><body>
 
@@ -25,8 +25,6 @@ body.dark #adminPanel{background:#222}
 <button onclick="toggleTheme()" id="themeBtn">🌙 Night</button>
 <button onclick="openAdmin()">🔐 Admin</button>
 <button onclick="goHome()">HOME</button></div>
-
-<!-- AUTO SCROLL PHOTO - BAWFALE GOI THAKIBO -->
 <div class="marquee"><div class="track" id="scrollBar"></div></div>
 
 <div class="main">
@@ -41,11 +39,9 @@ body.dark #adminPanel{background:#222}
 </div>
 
 <div class="content">
-<!-- ADMIN PANEL - PASSWORD DIAR PISOHE OLABO -->
-<div id="adminPanel"><h3>🔐 Admin Panel - Welcome Deha!</h3>
-<p style="font-size:12px;color:#888">Tumi Admin, etya edit koribo pariba</p><br>
+<div id="adminPanel"><h3>🔐 Admin Panel</h3><br>
 <input id="editName" placeholder="Header Name solowa..."><button class="btn" onclick="changeName()">Save Header Name</button><br><br>
-<label>Text Font:</label><select id="fontSel" onchange="changeFont(this.value)"><option value="'Poppins',sans-serif">Poppins - Normal</option><option value="'Hind Siliguri',sans-serif">Hind Siliguri - Assamese Style</option><option value="'Playfair Display',serif">Playfair - Stylish</option><option value="cursive">Cursive - Hathor Likha</option><option value="monospace">Monospace - Bold</option></select>
+<label>Text Font:</label><select id="fontSel" onchange="changeFont(this.value)"><option value="'Poppins',sans-serif">Poppins - Normal</option><option value="'Hind Siliguri',sans-serif">Hind Siliguri</option><option value="'Playfair Display',serif">Playfair - Stylish</option><option value="cursive">Cursive</option><option value="monospace">Monospace</option></select>
 <label>Theme:</label><select onchange="if(this.value=='dark'){document.body.classList.add('dark')}else{document.body.classList.remove('dark')}"><option value="light">☀️ Light</option><option value="dark">🌙 Night</option></select>
 <br><button class="btn" onclick="logoutAdmin()" style="background:#333">Logout Admin</button>
 </div>
@@ -53,8 +49,9 @@ body.dark #adminPanel{background:#222}
 <div class="box" id="sec-photo"><h3>📸 Photo - 9:16 Size</h3>
 <div class="photo916"><img id="mainPhoto" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600"><div class="cap" id="mainCap">Beautiful Nature ♥️</div></div>
 <br><div class="grid" id="photoGrid"></div>
-<!-- IMGBB UPLOAD -->
-<div class="upload" onclick="document.getElementById('fileIn').click()">📤 Photo Upload - ImgBB t Save Hobo, Xokolue Dekhibo<input type="file" id="fileIn" accept="image/*" onchange="uploadImgBB(event)"></div><p id="upStatus" style="font-size:12px;text-align:center;margin-top:6px;color:#888"></p>
+<div class="upload" onclick="document.getElementById('fileIn').click()">📤 Photo Upload - ImgBB<input type="file" id="fileIn" accept="image/*" onchange="uploadImgBB(event)"></div>
+<div class="copyBox" id="copyBox"></div>
+<p id="upStatus" style="font-size:12px;text-align:center;margin-top:6px;color:#888"></p>
 </div>
 
 <div class="box" id="sec-wallpaper" style="display:none"><h3>🖼️ Wallpaper</h3><div class="grid" id="wallGrid"></div></div>
@@ -69,56 +66,51 @@ body.dark #adminPanel{background:#222}
 <div id="viewer" onclick="closeViewer()"><img id="viewImg" src=""><div id="viewerBtns" onclick="event.stopPropagation()"><a id="viewDl" href="" download>⬇️ Download</a><button onclick="closeViewer()" style="background:#333">✖️ Close</button></div></div>
 
 <script>
-// ============ IMGBB API KEY - YATE TUMAR KEY DIBA ============
-// 1. https://api.imgbb.com/ jua  2. Free Account bonua  3. API Key copy kori tolot diya
 const IMGBB_KEY = "681c3991c1896d8b11d158c992bd944d";
-
 let isAdmin = false;
-// Password hide kori thoisu - code t dekhileu bujibo nuaribo, prompt t **** ahibo
-function openAdmin(){
-  if(isAdmin){document.getElementById("adminPanel").style.display="block";return;}
-  let p = prompt("Admin Password diya deha:");
-  // Password check - 4321
-  if(p === atob("NDMyMQ==")){ isAdmin=true;
-    document.getElementById("adminPanel").style.display="block";
-    document.querySelectorAll(".adminOnly").forEach(e=>e.style.display="block");
-    alert("Welcome Admin deha 😍");
-  } else if(p!==null){ alert("Wrong Password deha 🥹"); }
-}
+function openAdmin(){ if(isAdmin){document.getElementById("adminPanel").style.display="block";return;} let p = prompt("Admin Password diya deha:"); if(p === atob("NDMyMQ==")){ isAdmin=true; document.getElementById("adminPanel").style.display="block"; document.querySelectorAll(".adminOnly").forEach(e=>e.style.display="block"); alert("Welcome Admin deha 😍"); } else if(p!==null){ alert("Wrong Password deha 🥹"); } }
 function logoutAdmin(){isAdmin=false;document.getElementById("adminPanel").style.display="none";document.querySelectorAll(".adminOnly").forEach(e=>e.style.display="none");}
-
 function toggleTheme(){document.body.classList.toggle("dark");document.getElementById("themeBtn").innerText=document.body.classList.contains("dark")?"☀️ Light":"🌙 Night";}
 function changeFont(f){document.body.style.fontFamily=f;localStorage.setItem("uploaderz_font",f);}
 let savedFont=localStorage.getItem("uploaderz_font");if(savedFont){document.body.style.fontFamily=savedFont;document.getElementById("fontSel").value=savedFont;}
 
-let photos=JSON.parse(localStorage.getItem("uploaderz_photos")||"null")||["Nature|https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600","Love|https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600","Rose|https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600","Cat|https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600","Couple|https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600","Mountain|https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600"];
+// ===== SOKOLUE DEKHIBO - PHOTO YATE DIYA =====
+// Notun photo add koribo hole, tolot 1 line add kora:
+// "Naam|https://i.ibb.co/tumar-link",
+let photos=["Nature|https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600","Love|https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600","Rose|https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600","Cat|https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600","Couple|https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600","Mountain|https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600"];
 let walls=["Wall 1|https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=600","Wall 2|https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=600","Wall 3|https://images.unsplash.com/photo-1550684376-efcbd6e3f031?w=600","Wall 4|https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600"];
-function savePhotos(){localStorage.setItem("uploaderz_photos",JSON.stringify(photos));}
 function render(){
-  let dbl=[...photos,...photos]; // marquee r babe 2 bar
-  document.getElementById("scrollBar").innerHTML=dbl.map(p=>{let a=p.split("|");return `<img src="${a[1]}" onclick="setMain('${a[1]}','${a[0]}')">`}).join("");
-  document.getElementById("photoGrid").innerHTML=photos.map((p,i)=>{let a=p.split("|");return `<div class="card"><img src="${a[1]}" onclick="openViewer('${a[1]}')"><p>${a[0]}</p><button onclick="downloadPhoto('${a[1]}')">⬇️ Download</button>${isAdmin?`<button onclick="delPhoto(${i})" style="background:#333">🗑️ Delete</button>`:""}</div>`}).join("");
-  document.getElementById("wallGrid").innerHTML=walls.map(p=>{let a=p.split("|");return `<div class="card"><img src="${a[1]}" onclick="openViewer('${a[1]}')"><p>${a[0]}</p><button onclick="downloadPhoto('${a[1]}')">⬇️ Download</button></div>`}).join("");
+  let dbl=[...photos,...photos];
+  document.getElementById("scrollBar").innerHTML=dbl.map(p=>{let a=p.split("|");return '<img src="'+a[1]+'" onclick="setMain(\''+a[1]+'\',\''+a[0]+'\')">'}).join("");
+  document.getElementById("photoGrid").innerHTML=photos.map((p,i)=>{let a=p.split("|");return '<div class="card"><img src="'+a[1]+'" onclick="openViewer(\''+a[1]+'\')"><p>'+a[0]+'</p><button onclick="downloadPhoto(\''+a[1]+'\')">⬇️ Download</button></div>'}).join("");
+  document.getElementById("wallGrid").innerHTML=walls.map(p=>{let a=p.split("|");return '<div class="card"><img src="'+a[1]+'" onclick="openViewer(\''+a[1]+'\')"><p>'+a[0]+'</p><button onclick="downloadPhoto(\''+a[1]+'\')">⬇️ Download</button></div>'}).join("");
 }
-function delPhoto(i){if(!isAdmin)return;if(confirm("Delete korim ne?")){photos.splice(i,1);savePhotos();render();}}
 function setMain(src,cap){document.getElementById("mainPhoto").src=src;document.getElementById("mainCap").innerText=cap+" ♥️";}
 function showCat(id,btn){document.querySelectorAll(".cat button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");["photo","wallpaper","weblinks","youtube","contact","about","more"].forEach(s=>{document.getElementById("sec-"+s).style.display=(s===id?"block":"none");});}
 function goHome(){showCat("photo");window.scrollTo({top:0,behavior:"smooth"});}
-// IMGBB UPLOAD
 async function uploadImgBB(e){
   let f=e.target.files[0];if(!f)return;
-  if(IMGBB_KEY=="PASTE_YOUR_IMGBB_KEY_HERE"){alert("Deha, prothome ImgBB Key dibo lagibo! api.imgbb.com t goi Free Key luwa, Code t IMGBB_KEY t paste kora");return;}
   document.getElementById("upStatus").innerText="Upload hoi ase... 🥹";
   let fd=new FormData();fd.append("image",f);
   try{let r=await fetch("https://api.imgbb.com/1/upload?key="+IMGBB_KEY,{method:"POST",body:fd});let d=await r.json();
-  if(d.success){photos.unshift("My Upload|"+d.data.url);savePhotos();render();setMain(d.data.url,"My Upload");document.getElementById("upStatus").innerText="Hoi gol! Xokolue dekhibo 😍 Link: "+d.data.url;}else{document.getElementById("upStatus").innerText="Fail hol deha";}
+  if(d.success){
+    let link=d.data.url;
+    // Nijor fonot loge loge dekhabo
+    photos.unshift("My Upload|"+link); render(); setMain(link,"My Upload");
+    // SOKOLUR FONOT DEKHIBOLOI - ei line tu Copy kori Code t paste kora
+    let codeLine='"My Upload|'+link+'",';
+    document.getElementById("copyBox").style.display="block";
+    document.getElementById("copyBox").innerHTML='✅ Upload hoi gol!<br>👇 Ei line tu Copy kori GitHub Code r <b>photos</b> t paste kora, tetia sokolue dekhibo:<br><br><b>'+codeLine+'</b><br><br><button class="btn" onclick="copyLink(\''+link+'\')">📋 Link Copy Kora</button>';
+    document.getElementById("upStatus").innerText="Hoi gol 😍";
+  }else{document.getElementById("upStatus").innerText="Fail hol deha";}
   }catch(err){document.getElementById("upStatus").innerText="Net nai deha";}
 }
+function copyLink(l){navigator.clipboard.writeText(l);alert("Copy hoi gol deha 😍 Etya GitHub t paste kora");}
 function openViewer(src){document.getElementById("viewImg").src=src;document.getElementById("viewDl").href=src;document.getElementById("viewer").style.display="flex";}
 function closeViewer(){document.getElementById("viewer").style.display="none";}
 async function downloadPhoto(url){try{let r=await fetch(url);let b=await r.blob();let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="uploaderz.jpg";a.click();}catch(e){window.open(url,"_blank");}}
-function addLink(){let v=document.getElementById("newLink").value;if(!v)return;document.getElementById("linkList").innerHTML+=`<p>🔗 <a href="${v}" target="_blank">${v}</a></p>`;document.getElementById("newLink").value="";}
-function addYoutube(){let v=document.getElementById("ytInput").value;let id="";if(v.includes("v="))id=v.split("v=")[1].split("&")[0];else if(v.includes("youtu.be/"))id=v.split("youtu.be/")[1].split("?")[0];if(!id){alert("Thik Link diya");return;}document.getElementById("ytBox").innerHTML=`<iframe width="100%" height="220" src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen style="border-radius:10px"></iframe>`;}
+function addLink(){let v=document.getElementById("newLink").value;if(!v)return;document.getElementById("linkList").innerHTML+='<p>🔗 <a href="'+v+'" target="_blank">'+v+'</a></p>';document.getElementById("newLink").value="";}
+function addYoutube(){let v=document.getElementById("ytInput").value;let id="";if(v.includes("v="))id=v.split("v=")[1].split("&")[0];else if(v.includes("youtu.be/"))id=v.split("youtu.be/")[1].split("?")[0];if(!id){alert("Thik Link diya");return;}document.getElementById("ytBox").innerHTML='<iframe width="100%" height="220" src="https://www.youtube.com/embed/'+id+'" frameborder="0" allowfullscreen style="border-radius:10px"></iframe>';}
 function editText(){let t=prompt("About Text ki likhibo?",document.getElementById("aboutText").innerText);if(t)document.getElementById("aboutText").innerText=t;}
 function changeName(){let n=document.getElementById("editName").value;if(n){document.getElementById("siteName").firstChild.textContent=n;localStorage.setItem("uploaderz_name",n);}}
 let savedName=localStorage.getItem("uploaderz_name");if(savedName)document.getElementById("siteName").firstChild.textContent=savedName;
