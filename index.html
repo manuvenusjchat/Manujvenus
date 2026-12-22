@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Uploaderz ♥️</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}body{background:#f5f5f5}
+.top{background:#111;color:#fff;display:flex;align-items:center;gap:10px;padding:12px}.logo{width:45px;height:45px;background:#ff4d7e;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}.top h2{flex:1;font-size:18px}.top h2 small{display:block;font-size:11px;color:#ccc;font-weight:400}.top button{background:#ff4d7e;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+.scroll{display:flex;gap:10px;overflow-x:auto;padding:12px;scrollbar-width:none}.scroll img{width:240px;height:135px;object-fit:cover;border-radius:12px;cursor:pointer;flex-shrink:0;border:2px solid #fff;box-shadow:0 2px 8px #0002}
+.main{display:flex;gap:10px;padding:0 10px 10px;max-width:1100px;margin:auto}
+.cat{width:150px;background:#fff;border-radius:12px;padding:10px;height:fit-content;position:sticky;top:10px}.cat h3{font-size:14px;margin-bottom:8px}.cat button{display:block;width:100%;text-align:left;background:#fff0f5;border:1px solid #ffd0de;padding:9px;border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:13px}.cat button.active{background:#ff4d7e;color:#fff}.cat button:hover{background:#ff4d7e;color:#fff}
+.content{flex:1}.box{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px}.box h3{margin-bottom:8px}
+.photo916{width:100%;max-width:340px;aspect-ratio:9/16;background:#000;border-radius:12px;overflow:hidden;margin:auto;position:relative}.photo916 img{width:100%;height:100%;object-fit:cover}.photo916 .cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#000a);color:#fff;padding:20px 10px 10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.card{background:#f9f9f9;border-radius:10px;overflow:hidden}.card img{width:100%;height:150px;object-fit:cover;cursor:pointer}.card p{padding:6px;font-size:12px}.card button{width:100%;background:#ff4d7e;color:#fff;border:none;padding:7px;cursor:pointer}
+.upload{border:2px dashed #ff4d7e;border-radius:12px;padding:16px;text-align:center;cursor:pointer}.upload input{display:none}
+input,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px;outline:none}.btn{background:#ff4d7e;color:#fff;border:none;padding:10px 16px;border-radius:25px;cursor:pointer;width:100%}
+footer{background:#111;color:#fff;text-align:center;padding:14px;font-size:12px;margin-top:10px}
+#viewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center;flex-direction:column}#viewer img{max-width:95%;max-height:75vh;border-radius:10px}#viewerBtns{display:flex;gap:10px;margin-top:12px}#viewerBtns button,#viewerBtns a{background:#ff4d7e;color:#fff;border:none;padding:10px 16px;border-radius:25px;cursor:pointer;text-decoration:none}
+@media(max-width:700px){.main{flex-direction:column}.cat{width:100%;display:flex;gap:6px;overflow-x:auto;position:static}.cat h3{display:none}.cat button{width:auto;white-space:nowrap}}
+</style></head><body>
+
+<div class="top"><div class="logo" onclick="goHome()">⬆️</div><h2 id="siteName">Uploaderz<small>Photo • Wallpaper • Video</small></h2><button onclick="goHome()">HOME</button></div>
+
+<div class="scroll" id="scrollBar"></div>
+
+<div class="main">
+<div class="cat"><h3>Category</h3>
+<button class="active" onclick="showCat('photo',this)">📸 Photo</button>
+<button onclick="showCat('wallpaper',this)">🖼️ Wallpaper</button>
+<button onclick="showCat('weblinks',this)">🌐 Web Links</button>
+<button onclick="showCat('youtube',this)">▶️ Youtube Video</button>
+<button onclick="showCat('contact',this)">📞 Contact</button>
+<button onclick="showCat('about',this)">ℹ️ About</button>
+<button onclick="showCat('more',this)">➕ More [Click Here]</button>
+</div>
+
+<div class="content">
+<div class="box" id="sec-photo"><h3>📸 Photo - 9:16 Size</h3>
+<div class="photo916"><img id="mainPhoto" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600"><div class="cap" id="mainCap">Beautiful Nature ♥️</div></div>
+<br><div class="grid" id="photoGrid"></div>
+<div class="upload" onclick="document.getElementById('fileIn').click()">📤 Photo Uploader - Click kori Photo Upload kora<input type="file" id="fileIn" accept="image/*" onchange="uploadPhoto(event)"></div>
+</div>
+
+<div class="box" id="sec-wallpaper" style="display:none"><h3>🖼️ Wallpaper</h3><div class="grid" id="wallGrid"></div></div>
+
+<div class="box" id="sec-weblinks" style="display:none"><h3>🌐 Web Links</h3><p>🔗 <a href="https://google.com" target="_blank">Google</a></p><p>🔗 <a href="https://youtube.com" target="_blank">YouTube</a></p><p>🔗 <a href="https://unsplash.com" target="_blank">Unsplash - Free Photos</a></p><br><input id="newLink" placeholder="Notun Link likha..."><button class="btn" onclick="addLink()">+ Add Link</button><div id="linkList"></div></div>
+
+<div class="box" id="sec-youtube" style="display:none"><h3>▶️ Youtube Video</h3><input id="ytInput" placeholder="Youtube Link Paste kora..."><button class="btn" onclick="addYoutube()">▶️ Add Video</button><div id="ytBox" style="margin-top:10px"></div></div>
+
+<div class="box" id="sec-contact" style="display:none"><h3>📞 Contact</h3><p>WhatsApp: +91 98XXX XXXXX</p><p>Email: uploaderz@gmail.com</p><p>Instagram: @uploaderz</p><br><input placeholder="Tumar Naam"><input placeholder="Message"><button class="btn" onclick="alert('Message gol deha 😍')">Send</button></div>
+
+<div class="box" id="sec-about" style="display:none"><h3>ℹ️ About</h3><p id="aboutText">Moi Uploaderz. Yate dhuniya Photo, Wallpaper aru Video paba. Moi Manuje bonaisu ♥️</p><button class="btn" onclick="editText()">✏️ Text Edit</button></div>
+
+<div class="box" id="sec-more" style="display:none"><h3>➕ More</h3><button class="btn" onclick="alert('Coming Soon deha 😍')">More Options</button><br><br><input id="editName" placeholder="Header Name solowa..."><button class="btn" onclick="changeName()">Save Header Name</button></div>
+</div>
+</div>
+
+<footer>© 2026 Uploaderz • Made by Manuj ♥️ • All Rights Reserved</footer>
+<div id="viewer" onclick="closeViewer()"><img id="viewImg" src=""><div id="viewerBtns" onclick="event.stopPropagation()"><a id="viewDl" href="" download>⬇️ Download</a><button onclick="closeViewer()" style="background:#333">✖️ Close</button></div></div>
+
+<script>
+let photos=["Nature|https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600","Love|https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600","Rose|https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600","Cat|https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600","Couple|https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600","Mountain|https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600"];
+let walls=["Wall 1|https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=600","Wall 2|https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=600","Wall 3|https://images.unsplash.com/photo-1550684376-efcbd6e3f031?w=600","Wall 4|https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600"];
+function render(){
+document.getElementById("scrollBar").innerHTML=photos.map(p=>{let a=p.split("|");return `<img src="${a[1]}" onclick="setMain('${a[1]}','${a[0]}')">`}).join("");
+document.getElementById("photoGrid").innerHTML=photos.map(p=>{let a=p.split("|");return `<div class="card"><img src="${a[1]}" onclick="openViewer('${a[1]}')"><p>${a[0]}</p><button onclick="downloadPhoto('${a[1]}')">⬇️ Download</button></div>`}).join("");
+document.getElementById("wallGrid").innerHTML=walls.map(p=>{let a=p.split("|");return `<div class="card"><img src="${a[1]}" onclick="openViewer('${a[1]}')"><p>${a[0]}</p><button onclick="downloadPhoto('${a[1]}')">⬇️ Download</button></div>`}).join("");
+}
+function setMain(src,cap){document.getElementById("mainPhoto").src=src;document.getElementById("mainCap").innerText=cap+" ♥️";window.scrollTo({top:200,behavior:"smooth"});}
+function showCat(id,btn){document.querySelectorAll(".cat button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");["photo","wallpaper","weblinks","youtube","contact","about","more"].forEach(s=>{document.getElementById("sec-"+s).style.display=(s===id?"block":"none");});}
+function goHome(){showCat("photo");document.querySelector(".cat button").classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+function uploadPhoto(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);photos.unshift("My Upload|"+url);render();setMain(url,"My Upload");alert("Upload hoi gol deha 😍");}
+function openViewer(src){document.getElementById("viewImg").src=src;document.getElementById("viewDl").href=src;document.getElementById("viewer").style.display="flex";}
+function closeViewer(){document.getElementById("viewer").style.display="none";}
+async function downloadPhoto(url){try{let r=await fetch(url);let b=await r.blob();let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="uploaderz.jpg";a.click();}catch(e){window.open(url,"_blank");}}
+function addLink(){let v=document.getElementById("newLink").value;if(!v)return;document.getElementById("linkList").innerHTML+=`<p>🔗 <a href="${v}" target="_blank">${v}</a></p>`;document.getElementById("newLink").value="";}
+function addYoutube(){let v=document.getElementById("ytInput").value;let id="";if(v.includes("v="))id=v.split("v=")[1].split("&")[0];else if(v.includes("youtu.be/"))id=v.split("youtu.be/")[1].split("?")[0];if(!id){alert("Thik Youtube Link diya deha");return;}document.getElementById("ytBox").innerHTML=`<iframe width="100%" height="220" src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen style="border-radius:10px"></iframe>`;}
+function editText(){let t=prompt("About Text ki likhibo?",document.getElementById("aboutText").innerText);if(t)document.getElementById("aboutText").innerText=t;}
+function changeName(){let n=document.getElementById("editName").value;if(n)document.getElementById("siteName").firstChild.textContent=n;}
+render();
+</script></body></html>
