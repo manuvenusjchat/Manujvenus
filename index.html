@@ -20,97 +20,40 @@ body.dark #adminPanel{background:#222}
 .adminOnly{display:none}.copyBox{background:#e8ffe8;border:1px solid #4caf50;border-radius:10px;padding:10px;margin-top:10px;word-break:break-all;font-size:12px;display:none}
 @media(max-width:700px){.main{flex-direction:column}.cat{width:100%;display:flex;gap:6px;overflow-x:auto;position:static}.cat h3{display:none}.cat button{width:auto;white-space:nowrap}}
 </style></head><body>
-
-<div class="top"><div class="logo" onclick="goHome()">⬆️</div><h2 id="siteName">Uploaderz<small>Photo • Wallpaper • Video</small></h2>
-<button onclick="toggleTheme()" id="themeBtn">🌙 Night</button>
-<button onclick="openAdmin()">🔐 Admin</button>
-<button onclick="goHome()">HOME</button></div>
+<div class="top"><div class="logo" onclick="goHome()">⬆️</div><h2 id="siteName">Uploaderz<small>Photo • Wallpaper • Video</small></h2><button onclick="toggleTheme()" id="themeBtn">🌙 Night</button><button onclick="openAdmin()">🔐 Admin</button><button onclick="goHome()">HOME</button></div>
 <div class="marquee"><div class="track" id="scrollBar"></div></div>
-
-<div class="main">
-<div class="cat"><h3>Category</h3>
-<button class="active" onclick="showCat('photo',this)">📸 Photo</button>
-<button onclick="showCat('wallpaper',this)">🖼️ Wallpaper</button>
-<button onclick="showCat('weblinks',this)">🌐 Web Links</button>
-<button onclick="showCat('youtube',this)">▶️ Youtube Video</button>
-<button onclick="showCat('contact',this)">📞 Contact</button>
-<button onclick="showCat('about',this)">ℹ️ About</button>
-<button onclick="showCat('more',this)">➕ More [Click Here]</button>
-</div>
-
+<div class="main"><div class="cat"><h3>Category</h3><button class="active" onclick="showCat('photo',this)">📸 Photo</button><button onclick="showCat('wallpaper',this)">🖼️ Wallpaper</button><button onclick="showCat('weblinks',this)">🌐 Web Links</button><button onclick="showCat('youtube',this)">▶️ Youtube Video</button><button onclick="showCat('contact',this)">📞 Contact</button><button onclick="showCat('about',this)">ℹ️ About</button><button onclick="showCat('more',this)">➕ More [Click Here]</button></div>
 <div class="content">
-<div id="adminPanel"><h3>🔐 Admin Panel - Password 4321</h3><br>
-<input id="editName" placeholder="Header Name solowa..."><button class="btn" onclick="changeName()">Save Header Name</button><br><br>
-<label>Text Font:</label><select id="fontSel" onchange="changeFont(this.value)"><option value="'Poppins',sans-serif">Poppins - Normal</option><option value="'Hind Siliguri',sans-serif">Hind Siliguri</option><option value="'Playfair Display',serif">Playfair - Stylish</option><option value="cursive">Cursive</option><option value="monospace">Monospace</option></select>
-<label>Theme:</label><select onchange="if(this.value=='dark'){document.body.classList.add('dark')}else{document.body.classList.remove('dark')}"><option value="light">☀️ Light</option><option value="dark">🌙 Night</option></select>
-<br><button class="btn" onclick="logoutAdmin()" style="background:#333">Logout Admin</button>
-</div>
-
-<div class="box" id="sec-photo"><h3>📸 Photo - 9:16 Size</h3>
-<div class="photo916"><img id="mainPhoto" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600"><div class="cap" id="mainCap">Beautiful Nature ♥️</div></div>
-<br><div class="grid" id="photoGrid"></div>
-<div class="upload" onclick="document.getElementById('fileIn').click()">📤 Photo Upload - ImgBB<input type="file" id="fileIn" accept="image/*" onchange="uploadImgBB(event)"></div>
-<div class="copyBox" id="copyBox"></div>
-<p id="upStatus" style="font-size:12px;text-align:center;margin-top:6px;color:#888"></p>
-</div>
-
+<div id="adminPanel"><h3>🔐 Admin Panel - Password 4321</h3><br><input id="editName" placeholder="Header Name solowa..."><button class="btn" onclick="changeName()">Save Header Name</button><br><br><label>Text Font:</label><select id="fontSel" onchange="changeFont(this.value)"><option value="'Poppins',sans-serif">Poppins - Normal</option><option value="'Hind Siliguri',sans-serif">Hind Siliguri</option><option value="'Playfair Display',serif">Playfair - Stylish</option><option value="cursive">Cursive</option><option value="monospace">Monospace</option></select><label>Theme:</label><select onchange="if(this.value=='dark'){document.body.classList.add('dark')}else{document.body.classList.remove('dark')}"><option value="light">☀️ Light</option><option value="dark">🌙 Night</option></select><br><button class="btn" onclick="logoutAdmin()" style="background:#333">Logout Admin</button></div>
+<div class="box" id="sec-photo"><h3>📸 Photo - 9:16 Size</h3><div class="photo916"><img id="mainPhoto" src=""><div class="cap" id="mainCap">Admin e Photo Upload koribo ♥️</div></div><br><div class="grid" id="photoGrid"></div><div class="upload adminOnly" id="uploadBox" onclick="document.getElementById('fileIn').click()">📤 Photo Upload - Admin Only<input type="file" id="fileIn" accept="image/*" onchange="uploadImgBB(event)"></div><div class="copyBox" id="copyBox"></div><p id="upStatus" style="font-size:12px;text-align:center;margin-top:6px;color:#888"></p></div>
 <div class="box" id="sec-wallpaper" style="display:none"><h3>🖼️ Wallpaper</h3><div class="grid" id="wallGrid"></div></div>
 <div class="box" id="sec-weblinks" style="display:none"><h3>🌐 Web Links</h3><p>🔗 <a href="https://google.com" target="_blank">Google</a></p><p>🔗 <a href="https://youtube.com" target="_blank">YouTube</a></p><div id="linkList"></div><div class="adminOnly"><br><input id="newLink" placeholder="Notun Link..."><button class="btn" onclick="addLink()">+ Add Link (Admin)</button></div></div>
-<div class="box" id="sec-youtube" style="display:none"><h3>▶️ Youtube Video</h3><div class="adminOnly"><input id="ytInput" placeholder="Youtube Link..."><button class="btn" onclick="addYoutube()">▶️ Add Video (Admin)</button></div><div id="ytBox" style="margin-top:10px"><iframe width="100%" height="220" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen style="border-radius:10px"></iframe></div></div>
+<div class="box" id="sec-youtube" style="display:none"><h3>▶️ Youtube Video</h3><div class="adminOnly"><input id="ytInput" placeholder="Youtube Link..."><button class="btn" onclick="addYoutube()">▶️ Add Video (Admin)</button></div><div id="ytBox" style="margin-top:10px"><p>Admin e Video dibo</p></div></div>
 <div class="box" id="sec-contact" style="display:none"><h3>📞 Contact</h3><p>WhatsApp: +91 98XXX XXXXX</p><p>Email: uploaderz@gmail.com</p><p>Instagram: @uploaderz</p></div>
 <div class="box" id="sec-about" style="display:none"><h3>ℹ️ About</h3><p id="aboutText">Moi Uploaderz. Yate dhuniya Photo, Wallpaper aru Video paba. Moi Manuje bonaisu ♥️</p><div class="adminOnly"><br><button class="btn" onclick="editText()">✏️ Text Edit (Admin)</button></div></div>
 <div class="box" id="sec-more" style="display:none"><h3>➕ More</h3><p>Theme, Font, Header - Admin t goi solabo pariba</p></div>
 </div></div>
-
 <footer>© 2026 Uploaderz • Made by Manuj ♥️</footer>
 <div id="viewer" onclick="closeViewer()"><img id="viewImg" src=""><div id="viewerBtns" onclick="event.stopPropagation()"><a id="viewDl" href="" download>⬇️ Download</a><button onclick="closeViewer()" style="background:#333">✖️ Close</button></div></div>
-
 <script>
 const IMGBB_KEY = "d17115d87acfd0e1988d1c124ee1cbdc";
+const NPOINT_ID = "3082dca5567fbacf6bdd";
 let isAdmin = false;
 function openAdmin(){ if(isAdmin){document.getElementById("adminPanel").style.display="block";return;} let p = prompt("Admin Password diya deha:"); if(p === atob("NDMyMQ==")){ isAdmin=true; document.getElementById("adminPanel").style.display="block"; document.querySelectorAll(".adminOnly").forEach(e=>e.style.display="block"); alert("Welcome Admin deha 😍"); } else if(p!==null){ alert("Wrong Password deha 🥹"); } }
 function logoutAdmin(){isAdmin=false;document.getElementById("adminPanel").style.display="none";document.querySelectorAll(".adminOnly").forEach(e=>e.style.display="none");}
 function toggleTheme(){document.body.classList.toggle("dark");document.getElementById("themeBtn").innerText=document.body.classList.contains("dark")?"☀️ Light":"🌙 Night";}
 function changeFont(f){document.body.style.fontFamily=f;localStorage.setItem("uploaderz_font",f);}
 let savedFont=localStorage.getItem("uploaderz_font");if(savedFont){document.body.style.fontFamily=savedFont;document.getElementById("fontSel").value=savedFont;}
-
 let photos=[];
-let walls=["Wall 1|https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=600","Wall 2|https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=600","Wall 3|https://images.unsplash.com/photo-1550684376-efcbd6e3f031?w=600","Wall 4|https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600"];
-async function loadPhotos(){
-  try{
-    let r=await fetch("photos.json?v="+Date.now());
-    let d=await r.json();
-    photos=d.map(x=>x.name+"|"+x.url);
-  }catch(e){
-    photos=["Nature|https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600","Love|https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600","Rose|https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600"];
-  }
-  render();
-}
-function render(){
-  let dbl=[...photos,...photos];
-  document.getElementById("scrollBar").innerHTML=dbl.map(p=>{let a=p.split("|");return '<img src="'+a[1]+'" onclick="setMain(\''+a[1]+'\',\''+a[0]+'\')">'}).join("");
-  document.getElementById("photoGrid").innerHTML=photos.map((p,i)=>{let a=p.split("|");return '<div class="card"><img src="'+a[1]+'" onclick="openViewer(\''+a[1]+'\')"><p>'+a[0]+'</p><button onclick="downloadPhoto(\''+a[1]+'\')">⬇️ Download</button></div>'}).join("");
-  document.getElementById("wallGrid").innerHTML=walls.map(p=>{let a=p.split("|");return '<div class="card"><img src="'+a[1]+'" onclick="openViewer(\''+a[1]+'\')"><p>'+a[0]+'</p><button onclick="downloadPhoto(\''+a[1]+'\')">⬇️ Download</button></div>'}).join("");
-}
+let walls=[];
+async function saveToCloud(){ try{ let arr=photos.map(p=>{let a=p.split("|");return {name:a[0],url:a[1]};}); await fetch("https://api.npoint.io/"+NPOINT_ID,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({photos:arr})}); }catch(e){} }
+async function loadPhotos(){ try{ let r=await fetch("https://api.npoint.io/"+NPOINT_ID); let d=await r.json(); if(d.photos){ photos=d.photos.map(x=>x.name+"|"+x.url); } }catch(e){ photos=[]; } render(); }
+function render(){ let dbl=[...photos,...photos]; document.getElementById("scrollBar").innerHTML=dbl.map(p=>{let a=p.split("|");return '<img src="'+a[1]+'" onclick="setMain(\''+a[1]+'\',\''+a[0]+'\')">'}).join(""); document.getElementById("photoGrid").innerHTML=photos.length==0?"<p style='text-align:center;color:#888;padding:20px'>Etya Photo nai, Admin e Upload koribo ♥️</p>":photos.map((p,i)=>{let a=p.split("|");return '<div class="card"><img src="'+a[1]+'" onclick="openViewer(\''+a[1]+'\')"><p>'+a[0]+'</p><button onclick="downloadPhoto(\''+a[1]+'\')">⬇️ Download</button></div>'}).join(""); document.getElementById("wallGrid").innerHTML=walls.length==0?"<p>Wallpaper nai</p>":walls.map(p=>{let a=p.split("|");return '<div class="card"><img src="'+a[1]+'" onclick="openViewer(\''+a[1]+'\')"><p>'+a[0]+'</p><button onclick="downloadPhoto(\''+a[1]+'\')">⬇️ Download</button></div>'}).join(""); if(photos.length>0){let a=photos[0].split("|");document.getElementById("mainPhoto").src=a[1];document.getElementById("mainCap").innerText=a[0]+" ♥️";} }
 function setMain(src,cap){document.getElementById("mainPhoto").src=src;document.getElementById("mainCap").innerText=cap+" ♥️";}
 function showCat(id,btn){document.querySelectorAll(".cat button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");["photo","wallpaper","weblinks","youtube","contact","about","more"].forEach(s=>{document.getElementById("sec-"+s).style.display=(s===id?"block":"none");});}
 function goHome(){showCat("photo");window.scrollTo({top:0,behavior:"smooth"});}
-async function uploadImgBB(e){
-  let f=e.target.files[0];if(!f)return;
-  document.getElementById("upStatus").innerText="Upload hoi ase... 🥹";
-  let fd=new FormData();fd.append("image",f);
-  try{let r=await fetch("https://api.imgbb.com/1/upload?key="+IMGBB_KEY,{method:"POST",body:fd});let d=await r.json();
-  if(d.success){
-    let link=d.data.url;
-    photos.unshift("My Upload|"+link); render(); setMain(link,"My Upload");
-    let jsonLine='{"name":"My Upload","url":"'+link+'"},';
-    document.getElementById("copyBox").style.display="block";
-    document.getElementById("copyBox").innerHTML='✅ Upload hoi gol!<br>👇 Ei line tu Copy kori <b>photos.json</b> t paste kora, tetia sokol mobile t dekhibo:<br><br><b>'+jsonLine+'</b><br><br><button class="btn" onclick="copyLink(\''+link+'\')">📋 Link Copy Kora</button>';
-    document.getElementById("upStatus").innerText="Hoi gol 😍";
-  }else{document.getElementById("upStatus").innerText="Fail hol deha";}
-  }catch(err){document.getElementById("upStatus").innerText="Net nai deha";}
-}
-function copyLink(l){navigator.clipboard.writeText(l);alert("Copy hoi gol deha 😍 Etya photos.json t paste kora");}
+async function uploadImgBB(e){ if(!isAdmin){alert("Admin he Upload koribo paribo deha");return;} let f=e.target.files[0];if(!f)return; document.getElementById("upStatus").innerText="Upload hoi ase... 🥹"; let fd=new FormData();fd.append("image",f); try{let r=await fetch("https://api.imgbb.com/1/upload?key="+IMGBB_KEY,{method:"POST",body:fd});let d=await r.json(); if(d.success){ let link=d.data.url; photos.unshift("My Upload|"+link); render(); setMain(link,"My Upload"); await saveToCloud(); document.getElementById("copyBox").style.display="block"; document.getElementById("copyBox").innerHTML='✅ Upload hoi gol! Sokolo mobile t ahibo 😍'; document.getElementById("upStatus").innerText="Hoi gol 😍 Cloud t Save hol!"; }else{document.getElementById("upStatus").innerText="Fail hol deha";} }catch(err){document.getElementById("upStatus").innerText="Net nai deha";} }
+function copyLink(l){navigator.clipboard.writeText(l);alert("Copy hoi gol deha 😍");}
 function openViewer(src){document.getElementById("viewImg").src=src;document.getElementById("viewDl").href=src;document.getElementById("viewer").style.display="flex";}
 function closeViewer(){document.getElementById("viewer").style.display="none";}
 async function downloadPhoto(url){try{let r=await fetch(url);let b=await r.blob();let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="uploaderz.jpg";a.click();}catch(e){window.open(url,"_blank");}}
@@ -121,4 +64,3 @@ function changeName(){let n=document.getElementById("editName").value;if(n){docu
 let savedName=localStorage.getItem("uploaderz_name");if(savedName)document.getElementById("siteName").firstChild.textContent=savedName;
 loadPhotos();
 </script></body></html>
-
