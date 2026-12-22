@@ -66,7 +66,7 @@ body.dark #adminPanel{background:#222}
 <div id="viewer" onclick="closeViewer()"><img id="viewImg" src=""><div id="viewerBtns" onclick="event.stopPropagation()"><a id="viewDl" href="" download>⬇️ Download</a><button onclick="closeViewer()" style="background:#333">✖️ Close</button></div></div>
 
 <script>
-const IMGBB_KEY = "681c3991c1896d8b11d158c992bd944d";
+const IMGBB_KEY = "d17115d87acfd0e1988d1c124ee1cbdc";
 let isAdmin = false;
 function openAdmin(){ if(isAdmin){document.getElementById("adminPanel").style.display="block";return;} let p = prompt("Admin Password diya deha:"); if(p === atob("NDMyMQ==")){ isAdmin=true; document.getElementById("adminPanel").style.display="block"; document.querySelectorAll(".adminOnly").forEach(e=>e.style.display="block"); alert("Welcome Admin deha 😍"); } else if(p!==null){ alert("Wrong Password deha 🥹"); } }
 function logoutAdmin(){isAdmin=false;document.getElementById("adminPanel").style.display="none";document.querySelectorAll(".adminOnly").forEach(e=>e.style.display="none");}
